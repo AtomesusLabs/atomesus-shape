@@ -1,0 +1,6 @@
+/target
+*.glb
+*.stl
+*.obj
+*.png
+!/assets/*.png

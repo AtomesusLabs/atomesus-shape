@@ -1,0 +1,23 @@
+[package]
+name = "atomesus-shape"
+description = "Headless 3D modeling for agents and scripts: one small binary with a CLI and an MCP server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+readme = "../../README.md"
+keywords = ["3d", "cad", "mesh", "mcp", "csg"]
+categories = ["graphics", "command-line-utilities"]
+
+[[bin]]
+name = "shape"
+path = "src/main.rs"
+
+[dependencies]
+shape-core = { workspace = true }
+shape-render = { workspace = true }
+shape-lang = { workspace = true }
+serde_json = { workspace = true }

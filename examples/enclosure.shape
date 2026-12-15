@@ -1,0 +1,14 @@
+# Two-part electronics enclosure: a hollow base and a lid with a lip
+units mm
+
+wall = 2
+outer = box(80, 50, 30)
+base = outer - box(80 - 2 * wall, 50 - 2 * wall, 30).move(z: wall)
+base = base.move(z: 15).color("#2f3640").name("base")
+
+lid = box(80, 50, wall)
+lip = box(80 - 2 * wall - 0.4, 50 - 2 * wall - 0.4, 4) - box(80 - 4 * wall, 50 - 4 * wall, 4)
+lid = (lid + lip.move(z: -3)).move(z: 45).color("#dfe4ea").name("lid")
+
+print size(base)
+show base, lid

@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/shape-core",
+    "crates/shape-render",
+    "crates/shape-lang",
+    "crates/shape-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["Atomesus Research Labs"]
+repository = "https://github.com/AtomesusLabs/atomesus-shape"
+homepage = "https://www.atomesus.com/code"
+rust-version = "1.80"
+
+[workspace.dependencies]
+shape-core = { path = "crates/shape-core", version = "0.1.0" }
+shape-render = { path = "crates/shape-render", version = "0.1.0" }
+shape-lang = { path = "crates/shape-lang", version = "0.1.0" }
+serde_json = "1"
+png = "0.17"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,12 @@
+# Coffee mug with a handle
+units mm
+
+outer = cylinder(40, 95, segments: 96)
+inner = cylinder(36, 95, segments: 96).move(z: 6)
+handle = torus(24, 6).rotate(x: 90).move(40, 0, 2)
+handle -= cylinder(39, 95, segments: 96)
+
+mug = outer - inner + handle
+mug = mug.color("#d9643a").material(roughness: 0.35)
+
+show mug

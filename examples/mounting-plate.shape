@@ -1,0 +1,10 @@
+# A mounting plate with four holes
+units mm
+
+plate = box(60, 40, 5)
+hole = cylinder(3, 20)
+
+plate -= grid(hole, 2, 2, 50, 30)
+plate = plate.color("#7a8ca3").name("plate")
+
+show plate

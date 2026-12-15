@@ -1,0 +1,13 @@
+# L-bracket with a stiffening rib and mounting holes
+units mm
+
+base = box(60, 40, 6).move(z: 3)
+wall = box(6, 40, 50).move(-27, 0, 25)
+rib = prism([[0, 0], [30, 0], [0, 30]], 6).rotate(x: 90).move(-24, 0, 6)
+
+bracket = base + wall + rib
+bracket -= row(cylinder(3.2, 20), 2, 24).rotate(z: 90).move(15, 0, 0)
+bracket -= row(cylinder(3.2, 20), 2, 24).rotate(z: 90).rotate(y: 90).move(-27, 0, 36)
+bracket = bracket.color("#5b6770")
+
+show bracket

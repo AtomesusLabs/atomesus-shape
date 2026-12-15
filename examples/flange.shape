@@ -1,0 +1,13 @@
+# Pipe flange: a disc with a centre bore and a bolt circle
+units mm
+
+disc = cylinder(40, 8, segments: 96)
+hub = cylinder(18, 20, segments: 96).move(z: 6)
+bore = cylinder(10, 40, segments: 64)
+bolt = cylinder(4, 20)
+
+flange = disc + hub - bore - ring(bolt, 6, 30)
+flange = flange.color("#9aa3ad").material(metallic: 0.9, roughness: 0.3)
+
+print volume(flange)
+show flange
